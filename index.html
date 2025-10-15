@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Interaktif - TECHNO Welcoming Party</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Harmony -->
+    <!-- Application Structure Plan: Saya merancang aplikasi ini sebagai dasbor satu halaman dengan navigasi sticky di bagian atas untuk akses cepat ke setiap bagian. Strukturnya adalah sebagai berikut: 1. Beranda (Hero section dengan ringkasan), 2. Tentang Acara (Detail tujuan dan sasaran), 3. Visualisasi Anggaran (Grafik interaktif untuk pendapatan & pengeluaran), 4. Jadwal Acara (Timeline vertikal), 5. Paket Sponsor (Tab interaktif untuk perbandingan paket). Struktur ini dipilih untuk memisahkan informasi naratif dari data kuantitatif, memungkinkan pengguna (baik calon peserta maupun sponsor) untuk langsung menuju informasi yang paling relevan bagi mereka, sehingga meningkatkan usabilitas dan pemahaman. -->
+    <!-- Visualization & Content Choices: 1. Anggaran: Tabel data diubah menjadi dua grafik Chart.js. Donut chart untuk komposisi pendapatan dan bar chart untuk perbandingan pengeluaran. Tujuannya adalah untuk memvisualisasikan data keuangan yang kompleks menjadi mudah dipahami. Interaksinya berupa tooltip saat hover. 2. Jadwal: Tabel jadwal diubah menjadi timeline vertikal yang dibangun dengan HTML/Tailwind. Tujuannya adalah menyajikan alur acara secara kronologis dan lebih menarik secara visual. 3. Paket Sponsor: Daftar benefit diubah menjadi sistem tab interaktif. Tujuannya agar pengguna dapat membandingkan paket sponsor dengan mudah tanpa informasi yang berlebihan. Interaksinya berupa klik untuk menampilkan detail setiap paket. Semua ini mendukung struktur dasbor agar lebih dinamis dan tidak statis. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDF8F0;
+            color: #402E32;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #A72608;
+            border-bottom-color: #A72608;
+        }
+        .sponsor-tab.active {
+            background-color: #A72608;
+            color: #FDF8F0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigasi -->
+    <header id="header" class="bg-[#FDF8F0]/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-[#A72608]">TECHNO L.I.V.E</h1>
+                </div>
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#beranda" class="nav-link px-3 py-2 text-sm font-medium">Beranda</a>
+                        <a href="#tentang" class="nav-link px-3 py-2 text-sm font-medium">Tentang Acara</a>
+                        <a href="#anggaran" class="nav-link px-3 py-2 text-sm font-medium">Anggaran</a>
+                        <a href="#jadwal" class="nav-link px-3 py-2 text-sm font-medium">Jadwal</a>
+                        <a href="#sponsor" class="nav-link px-3 py-2 text-sm font-medium">Sponsor</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Beranda -->
+        <section id="beranda" class="pt-24 pb-16 bg-cover bg-center" style="background-color: #FDF8F0;">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-sm font-semibold uppercase tracking-wider text-[#DAA520]">HIMTI BINUS UNIVERSITY PROUDLY PRESENTS</p>
+                    <h2 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight text-[#402E32]">TECHNO WELCOMING PARTY</h2>
+                    <p class="mt-4 text-2xl md:text-3xl font-bold text-[#A72608]">L.I.V.E (Legacy, Innovation, Vision, Experience)</p>
+                    <p class="mt-6 max-w-2xl mx-auto text-lg text-gray-700">Sebuah acara penyambutan eksklusif untuk menyatukan dan menginspirasi Ksatria HIMTI generasi baru dari School of Computer Science.</p>
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white/50 p-6 rounded-xl shadow-lg">
+                            <p class="text-3xl font-bold text-[#A72608]">1000</p>
+                            <p class="mt-2 text-sm font-semibold text-gray-600">Target Peserta</p>
+                        </div>
+                        <div class="bg-white/50 p-6 rounded-xl shadow-lg">
+                            <p class="text-xl font-bold text-[#A72608]">Minggu, 27 Sept 2026</p>
+                            <p class="mt-2 text-sm font-semibold text-gray-600">Tanggal Pelaksanaan</p>
+                        </div>
+                        <div class="bg-white/50 p-6 rounded-xl shadow-lg">
+                             <p class="text-lg font-bold text-[#A72608]">SMESCO Hall & Zoom</p>
+                             <p class="mt-2 text-sm font-semibold text-gray-600">Lokasi (Hybrid)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Tentang Acara -->
+        <section id="tentang" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight">Mengenal TECHNO: L.I.V.E</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Lebih dari sekadar acara, TECHNO adalah jembatan bagi mahasiswa baru untuk beradaptasi, membangun relasi, dan menjadi bagian dari komunitas solid School of Computer Science.</p>
+                </div>
+                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-[#A72608]">Tujuan Utama Kegiatan</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-[#DAA520] mr-3 mt-1">&#10003;</span>Menyambut mahasiswa baru SOCS 2026 dan membangun rasa kekeluargaan.</li>
+                            <li class="flex items-start"><span class="text-[#DAA520] mr-3 mt-1">&#10003;</span>Memperkenalkan visi, misi, dan peran HIMTI sebagai wadah aspirasi.</li>
+                            <li class="flex items-start"><span class="text-[#DAA520] mr-3 mt-1">&#10003;</span>Menghilangkan rasa canggung dan menciptakan lingkungan yang inklusif.</li>
+                            <li class="flex items-start"><span class="text-[#DAA520] mr-3 mt-1">&#10003;</span>Membekali mahasiswa baru dengan wawasan akademik dan non-akademik.</li>
+                             <li class="flex items-start"><span class="text-[#DAA520] mr-3 mt-1">&#10003;</span>Menarik minat untuk berpartisipasi aktif dalam kegiatan HIMTI.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-[#A72608]">Atribut Lulusan yang Dikembangkan</h3>
+                         <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-bold">Collaboration (Kolaborasi)</h4>
+                                <p class="text-sm text-gray-600">Mendorong mahasiswa untuk bekerja sama dan berinteraksi secara positif, fondasi untuk kesuksesan di masa depan.</p>
+                            </div>
+                             <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-bold">Social Awareness (Kecerdasan Sosial)</h4>
+                                <p class="text-sm text-gray-600">Mengasah kemampuan memahami dinamika sosial dan membangun relasi dalam komunitas baru.</p>
+                            </div>
+                             <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-bold">Initiative (Inisiatif)</h4>
+                                <p class="text-sm text-gray-600">Memicu motivasi untuk proaktif, berkontribusi, dan mengambil langkah pertama dalam pengembangan diri.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Anggaran -->
+        <section id="anggaran" class="py-20">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight">Visualisasi Anggaran Acara</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Analisis transparan mengenai sumber pemasukan dan alokasi pengeluaran untuk kesuksesan TECHNO: L.I.V.E. Total Anggaran: Rp 136.000.000.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold text-center mb-4">Komposisi Pemasukan</h3>
+                        <div class="chart-container">
+                            <canvas id="pemasukanChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-center mb-4">Alokasi Pengeluaran per Divisi</h3>
+                        <div class="chart-container">
+                            <canvas id="pengeluaranChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Section Jadwal -->
+        <section id="jadwal" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight">Rundown Acara</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Jelajahi setiap momen berharga yang telah kami siapkan dari pagi hingga malam.</p>
+                </div>
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="absolute left-1/2 w-0.5 h-full bg-gray-300 transform -translate-x-1/2"></div>
+                    <div id="timeline" class="space-y-12">
+                        <!-- Timeline items will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Sponsor -->
+        <section id="sponsor" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold tracking-tight">Peluang Kemitraan Strategis</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600">Jadilah bagian dari kesuksesan kami dan jangkau 1000 calon talenta teknologi masa depan melalui paket sponsorship eksklusif.</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+                        <button class="sponsor-tab active px-4 py-2 text-sm md:text-base font-semibold rounded-full transition duration-300" data-target="diamond">DIAMOND</button>
+                        <button class="sponsor-tab px-4 py-2 text-sm md:text-base font-semibold rounded-full transition duration-300" data-target="platinum">PLATINUM</button>
+                        <button class="sponsor-tab px-4 py-2 text-sm md:text-base font-semibold rounded-full transition duration-300" data-target="gold">GOLD</button>
+                        <button class="sponsor-tab px-4 py-2 text-sm md:text-base font-semibold rounded-full transition duration-300" data-target="bronze">BRONZE</button>
+                    </div>
+
+                    <div id="sponsor-content" class="bg-white p-8 rounded-xl shadow-lg transition-all duration-500">
+                        <!-- Content will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#402E32] text-[#FDF8F0] py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-bold text-lg">TECHNO: L.I.V.E by HIMTI</p>
+            <p class="mt-2 text-sm text-gray-300">&copy; 2026 Himpunan Mahasiswa Teknik Informatika, BINUS University. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Data Anggaran
+            const pemasukanData = {
+                labels: ['Ticketing (Onsite & Online)', 'Sponsor (Solara Bank & KamiLaku)', 'Merchandise'],
+                datasets: [{
+                    data: [86250000, 30000000, 19750000],
+                    backgroundColor: ['#A72608', '#DAA520', '#402E32'],
+                    borderColor: '#FDF8F0',
+                    borderWidth: 2,
+                }]
+            };
+
+            const pengeluaranData = {
+                labels: ['Divisi Acara (Venue, Guest, etc)', 'Divisi Perlengkapan', 'Divisi Medis', 'Ongkos Kirim'],
+                datasets: [{
+                    label: 'Total Pengeluaran (Rp)',
+                    data: [105150000, 4500000, 450000, 200000],
+                    backgroundColor: ['#A72608', '#DAA520', '#402E32', '#6c584c'],
+                }]
+            };
+
+            // Chart Pemasukan
+            const pemasukanCtx = document.getElementById('pemasukanChart').getContext('2d');
+            new Chart(pemasukanCtx, {
+                type: 'doughnut',
+                data: pemasukanData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    const value = context.parsed;
+                                    const total = context.chart.getDatasetMeta(0).total;
+                                    const percentage = (value / total * 100).toFixed(2) + '%';
+                                    label += new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(value) + ` (${percentage})`;
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart Pengeluaran
+            const pengeluaranCtx = document.getElementById('pengeluaranChart').getContext('2d');
+            new Chart(pengeluaranCtx, {
+                type: 'bar',
+                data: pengeluaranData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', notation: 'compact' }).format(value);
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    label += new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(context.parsed.x);
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Data Jadwal
+            const scheduleData = [
+                { time: '10:00 - 10:45', title: 'Registrasi Peserta', icon: '&#128221;' },
+                { time: '10:45 - 11:15', title: 'Pembukaan Acara & Sambutan', icon: '&#127881;' },
+                { time: '11:15 - 12:00', title: 'Sesi Drama & Kata Sambutan', icon: '&#127917;' },
+                { time: '12:00 - 12:20', title: 'Ice Breaking', icon: '&#129392;' },
+                { time: '12:20 - 14:00', title: 'Sesi Drama & Games', icon: '&#127918;' },
+                { time: '14:00 - 15:00', title: 'Ishoma (Istirahat, Sholat, Makan)', icon: '&#127869;' },
+                { time: '15:00 - 16:00', title: 'Talkshow Inspiratif', icon: '&#128172;' },
+                { time: '16:00 - 16:30', title: 'Penutupan & Penyerahan Hadiah', icon: '&#127942;' },
+                { time: '16:30 - 18:00', title: 'After Party (Band & Guest Star)', icon: '&#127928;' },
+            ];
+            
+            const timelineContainer = document.getElementById('timeline');
+            scheduleData.forEach((item, index) => {
+                const alignment = index % 2 === 0 ? 'left' : 'right';
+                const timelineItem = `
+                    <div class="timeline-item">
+                        <div class="flex items-center ${alignment === 'left' ? 'flex-row-reverse' : ''} w-full">
+                            <div class="w-1/2"></div>
+                            <div class="w-1/2 px-4">
+                                <div class="bg-white p-4 rounded-lg shadow-md border-l-4 ${alignment === 'left' ? 'border-r-4 border-l-0 border-[#A72608]' : 'border-[#DAA520]'}">
+                                    <p class="text-sm font-semibold text-gray-500">${item.time}</p>
+                                    <h4 class="font-bold">${item.icon} ${item.title}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                timelineContainer.innerHTML += timelineItem;
+            });
+            
+            // Data Sponsor
+            const sponsorData = {
+                diamond: {
+                    harga: 'Rp 15.000.000',
+                    benefits: [
+                        'Logo ukuran XL di Poster, Baju Panitia, dan Backdrop Panggung',
+                        '6 post feeds & story komersial di media sosial',
+                        'Ad-libs oleh MC sebanyak 5 kali',
+                        '2 Tenant di lokasi acara',
+                        '5 Spanduk di lokasi acara',
+                        'Termasuk dalam Souvenir'
+                    ]
+                },
+                platinum: {
+                    harga: 'Rp 11.000.000',
+                    benefits: [
+                        'Logo ukuran L di Poster, Baju Panitia, dan Backdrop Panggung',
+                        '4 post feeds & story komersial di media sosial',
+                        'Ad-libs oleh MC sebanyak 3 kali',
+                        '1 Tenant di lokasi acara',
+                        '2 Spanduk di lokasi acara',
+                        'Termasuk dalam Souvenir'
+                    ]
+                },
+                gold: {
+                    harga: 'Rp 8.000.000',
+                    benefits: [
+                        'Logo ukuran L di Poster, Baju Panitia, dan Backdrop Panggung',
+                        '4 post feeds & story komersial di media sosial',
+                        'Ad-libs oleh MC sebanyak 2 kali',
+                        '2 Spanduk di lokasi acara',
+                        'Termasuk dalam Souvenir'
+                    ]
+                },
+                bronze: {
+                    harga: 'Rp 4.000.000',
+                    benefits: [
+                        'Logo ukuran M di Poster, Baju Panitia, dan Backdrop Panggung',
+                        '2 post feeds & story komersial di media sosial',
+                        'Ad-libs oleh MC sebanyak 1 kali'
+                    ]
+                }
+            };
+            
+            const sponsorContent = document.getElementById('sponsor-content');
+            const sponsorTabs = document.querySelectorAll('.sponsor-tab');
+
+            function updateSponsorContent(tier) {
+                const data = sponsorData[tier];
+                if (!data) return;
+                
+                let benefitsList = data.benefits.map(benefit => `<li class="flex items-start"><span class="text-[#DAA520] mr-3 mt-1">&#10003;</span>${benefit}</li>`).join('');
+
+                sponsorContent.innerHTML = `
+                    <h3 class="text-2xl font-bold text-[#A72608]">${tier.toUpperCase()}</h3>
+                    <p class="font-semibold text-lg text-gray-700 mb-4">${data.harga}</p>
+                    <ul class="space-y-3 text-gray-700">${benefitsList}</ul>
+                `;
+            }
+
+            sponsorTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    sponsorTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const targetTier = tab.dataset.target;
+                    updateSponsorContent(targetTier);
+                });
+            });
+
+            updateSponsorContent('diamond');
+
+            // Smooth scrolling and active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 70) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
